@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker</title>
+    <script src="Helpers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css" integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cardo&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link href="css/styles.css">
+</head>
+<div class="p-4">
+    <body>
+    <h2> My Expenses</h2>
+    <pre id="display"></pre>
+    <div class="container-fluid">
+    <table id="expenses table" class="p-4"></table>
+    </div>
+    <script>
+        displayArray()
+        // Creates table to display the list
+        table = document.getElementById('expenses table')
+        let i = 1;
+        expenseList = JSON.parse(localStorage.getItem("expenseList"))
+        if (expenseList !== null) {
+            for (let expense of expenseList) {
+                let row = document.createElement('tr')
+                row.id = i.toString()
+                // Displays index for each item
+
+                let index = document.createElement('td')
+                index.textContent = i.toString()
+                row.appendChild(index)
+
+                // Displays name of item
+                let name = document.createElement('td')
+                name.textContent = expenseList[i - 1].name
+                row.appendChild(name)
+
+                // Shows the price of the item
+                let price = document.createElement('td')
+                price.textContent = expenseList[i - 1].price
+                row.appendChild(price);
+
+                // Adds delete button  and functionality for each item
+                let deleteTD = document.createElement('td')
+                let deleteItem = document.createElement('button')
+                deleteTD.appendChild(deleteItem)
+                deleteItem.innerHTML = 'Delete'
+                deleteItem.setAttribute('class', 'btn btn-outline-info btn-sm')
+                deleteItem.onclick = function () {
+                    index = expenseList.indexOf(expense)
+                    deleteExpense(index);
+                    //Reloading the current window to re-generate the table without deleted value
+                    window.location.reload()
+                };
+                deleteItem.type = 'submit'
+                row.appendChild(deleteTD);
+
+                // Adds update name and cost functionality for each item
+                let currentName = expense.name
+                let currentCost = expense.price
+
+                let update = document.createElement('button')
+                update.setAttribute('class', 'btn btn-outline-info btn-sm')
+                update.setAttribute('id', 'button');
+                update.innerHTML = 'Update';
+
+                let buttonTD = document.createElement('td')
+
+                /*let toggle = () => {
+
+                    let element = document.getElementById("button");
+                    let hidden = element.getAttribute("hidden");
+                    element.setAttribute("hidden", "hidden");
+                    if (hidden) {
+                        element.removeAttribute("hidden");
+                    } else {
+                        element.setAttribute("hidden", "hidden");
+                    }
+                }*/
+
+                update.onclick = function createForm() {
+                    //toggle();
+                    update.setAttribute("hidden", "hidden");
+                    // Creates form element and sets attributes
+                    let formDiv = document.createElement('div');
+                    formDiv.setAttribute('class', "form-check form-check-inline");
+                    /*let form = document.createElement("form")
+                    form.setAttribute("style", "display:inline");
+                    form.setAttribute("action", "index.html");*/
+
+                    //Creates input elements and sets attributes
+                    let newName = document.createElement("input");
+                    newName.setAttribute("type", "text");
+                    newName.setAttribute("value", currentName);
+                    newName.setAttribute("id", "updatedName");
+
+                    // Option to enter updated cost
+                    let newCost = document.createElement("input");
+                    newCost.setAttribute("type", "number");
+                    newCost.setAttribute("value", currentCost);
+                    newCost.setAttribute("id", "updatedCost");
+
+                    // Update button for each item
+                    let submitButton = document.createElement("button")
+                    submitButton.setAttribute("type", "button")
+                    submitButton.setAttribute('class', 'btn btn-outline-info btn-sm')
+                    submitButton.onclick = function () {
+                        updateList()
+                    }
+                    submitButton.innerHTML = "Update"
+
+                    formDiv.appendChild(newName)
+                    formDiv.appendChild(newCost)
+                    formDiv.appendChild(submitButton)
+                    //formDiv.appendChild(form)
+                    buttonTD.appendChild(formDiv);
+
+
+                    // Passes new updated name and cost input to updateItem()
+                    function updateList() {
+                        console.log("Inside updateList method.")
+                        let setNewName = document.getElementById("updatedName").value
+                        let setNewCost = document.getElementById("updatedCost").value
+                        updateItem(setNewName, setNewCost, expenseList.indexOf(expense))
+                        //Reloading the current window to re-generate the table with updated value
+                        window.location.reload()
+                    }
+
+                    document.getElementsByTagName("body")[0].appendChild(form);
+                }
+
+                buttonTD.appendChild(update)
+                row.appendChild(buttonTD);
+
+                table.appendChild(row);
+
+                i++
+            }
+        }
+        // Displays total cost of all items
+        let totalRow = document.createElement('tr');
+        let totalCost = totalPrice().toFixed(2);
+        let totalText = document.createElement("td");
+        let totalNumber = document.createElement("td");
+        let empty = document.createElement('td')
+        let empty1 = document.createElement('td')
+        let empty2 = document.createElement('td')
+        totalNumber.textContent = totalCost.toString();
+        totalText.textContent = "Total Cost: "
+        totalRow.appendChild(empty)
+        totalRow.appendChild(totalText);
+        totalRow.appendChild(totalNumber);
+        totalRow.appendChild(empty1)
+        totalRow.appendChild(empty2)
+        table.appendChild(totalRow);
+
+    </script>
+    <!-- Add item button -->
+    <a href="AddItem.html">
+        <button class="btn btn-outline-info btn-sm">
+            Add Item
+        </button>
+    </a>
+    </body>
+</div>
+</html>

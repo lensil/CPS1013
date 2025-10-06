@@ -1,0 +1,38 @@
+body {
+
+    background-color: rgb(254, 250, 243);
+    color: hsl(0, 0%, 10%);
+    line-height: 1.5;
+    font-family: 'Cardo', serif;
+    margin-left: 5px;
+
+}
+
+container, .container-fluid {
+    background-color: rgb(254, 245, 231);
+    color: rgb(0, 0, 0);
+
+    padding: 10px;
+    margin-bottom: 10px;
+    margin-top: 10px;
+    margin-right: 10px;
+    margin-left: 0px;
+    border-radius: 8px;
+    border: 2px solid rgba(80, 74, 63, 0.42);
+
+
+}
+
+
+h2 {
+    font-family: 'Share Tech Mono', monospace;
+    color: rgb(224, 96, 51);
+}
+
+td {
+    width: 300px;
+    font-size: medium;
+    border-bottom: 1px solid black;
+    margin-right: auto;
+    padding: 10px;
+}
